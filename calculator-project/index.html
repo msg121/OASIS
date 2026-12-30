@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive, accessible standard calculator built with HTML5, CSS3, and Vanilla JavaScript.">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Standard calculator">
+      <header class="calculator-header">
+        <div class="title-group">
+          <h1 class="calculator-title">Calculator</h1>
+          <p class="calculator-subtitle">Oasis Infobyte &middot; Level 2</p>
+        </div>
+        <span class="calculator-mode" aria-label="Standard mode">Standard</span>
+      </header>
+
+      <section class="display" aria-label="Calculator display">
+        <div
+          id="previous-operand"
+          class="display-previous"
+          aria-live="polite"
+          aria-label="Previous calculation"
+        ></div>
+        <output
+          id="current-operand"
+          class="display-current"
+          aria-live="assertive"
+          aria-atomic="true"
+        >0</output>
+      </section>
+
+      <div class="keypad" role="group" aria-label="Calculator keypad">
+        <button
+          type="button"
+          class="btn btn-clear span-two"
+          data-action="clear"
+          data-key="Escape"
+          aria-label="Clear all"
+        >AC</button>
+        <button
+          type="button"
+          class="btn btn-delete"
+          data-action="delete"
+          data-key="Backspace"
+          aria-label="Delete last digit"
+        >&#9003;</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="/"
+          data-key="/"
+          aria-label="Divide"
+          aria-pressed="false"
+        >&divide;</button>
+
+        <button type="button" class="btn btn-number" data-number="7" data-key="7" aria-label="7">7</button>
+        <button type="button" class="btn btn-number" data-number="8" data-key="8" aria-label="8">8</button>
+        <button type="button" class="btn btn-number" data-number="9" data-key="9" aria-label="9">9</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="*"
+          data-key="*"
+          aria-label="Multiply"
+          aria-pressed="false"
+        >&times;</button>
+
+        <button type="button" class="btn btn-number" data-number="4" data-key="4" aria-label="4">4</button>
+        <button type="button" class="btn btn-number" data-number="5" data-key="5" aria-label="5">5</button>
+        <button type="button" class="btn btn-number" data-number="6" data-key="6" aria-label="6">6</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="-"
+          data-key="-"
+          aria-label="Subtract"
+          aria-pressed="false"
+        >&minus;</button>
+
+        <button type="button" class="btn btn-number" data-number="1" data-key="1" aria-label="1">1</button>
+        <button type="button" class="btn btn-number" data-number="2" data-key="2" aria-label="2">2</button>
+        <button type="button" class="btn btn-number" data-number="3" data-key="3" aria-label="3">3</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="+"
+          data-key="+"
+          aria-label="Add"
+          aria-pressed="false"
+        >+</button>
+
+        <button type="button" class="btn btn-number span-two" data-number="0" data-key="0" aria-label="0">0</button>
+        <button type="button" class="btn btn-number" data-action="decimal" data-key="." aria-label="Decimal point">.</button>
+        <button type="button" class="btn btn-equals" data-action="equals" data-key="Enter" aria-label="Equals">=</button>
+      </div>
+
+      <footer class="calculator-footer" aria-label="Keyboard shortcuts">
+        <span class="hint"><kbd>0–9</kbd> Digits</span>
+        <span class="hint"><kbd>+ &minus; * /</kbd> Ops</span>
+        <span class="hint"><kbd>Enter</kbd> Equal</span>
+        <span class="hint"><kbd>&#9003;</kbd> Del</span>
+        <span class="hint"><kbd>Esc</kbd> Clear</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

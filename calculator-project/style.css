@@ -1,0 +1,514 @@
+/* ==========================================================================
+   Design Tokens
+   ========================================================================== */
+
+:root {
+  --bg-deep: #090d16;
+  --bg-mid: #101726;
+
+  --card-top: #1a2335;
+  --card-bottom: #111827;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-highlight: rgba(255, 255, 255, 0.14);
+
+  --display-bg: #0b101b;
+  --display-border: rgba(148, 163, 184, 0.14);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --num-top: #232d42;
+  --num-bottom: #1b2334;
+  --num-hover: #2b3750;
+  --num-border: rgba(255, 255, 255, 0.06);
+
+  --op-top: #203152;
+  --op-bottom: #192742;
+  --op-hover: #283d66;
+  --op-text: #7dd3fc;
+  --op-border: rgba(125, 211, 252, 0.18);
+  --op-active-bg: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+  --op-active-text: #f0f9ff;
+
+  --clear-top: #3a1f29;
+  --clear-bottom: #2b161e;
+  --clear-hover: #492633;
+  --clear-text: #fda4af;
+  --clear-border: rgba(253, 164, 175, 0.18);
+
+  --delete-top: #382c1d;
+  --delete-bottom: #292015;
+  --delete-hover: #463623;
+  --delete-text: #fcd34d;
+  --delete-border: rgba(252, 211, 77, 0.18);
+
+  --equals-top: #38bdf8;
+  --equals-bottom: #2563eb;
+  --equals-hover-top: #56ccf8;
+  --equals-hover-bottom: #3170f5;
+  --equals-glow: rgba(37, 99, 235, 0.36);
+
+  --error-text: #fca5a5;
+  --focus-ring: #38bdf8;
+
+  --radius-card: 26px;
+  --radius-display: 18px;
+  --radius-btn: 15px;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --transition-fast: 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==========================================================================
+   Base Reset & Layout
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(640px 480px at 18% 15%, rgba(37, 99, 235, 0.18), transparent 65%),
+    radial-gradient(560px 440px at 84% 85%, rgba(14, 165, 233, 0.14), transparent 65%),
+    linear-gradient(160deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ==========================================================================
+   Calculator Card
+   ========================================================================== */
+
+.calculator {
+  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-highlight);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  box-shadow:
+    0 28px 60px -18px rgba(0, 0, 0, 0.72),
+    0 12px 24px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 2px;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calculator-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.calculator-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.calculator-mode {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--op-text);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* ==========================================================================
+   Display Screen
+   ========================================================================== */
+
+.display {
+  background: linear-gradient(180deg, #090e18 0%, var(--display-bg) 100%);
+  border: 1px solid var(--display-border);
+  border-radius: var(--radius-display);
+  padding: 18px 20px 16px;
+  margin-bottom: 18px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 3px 12px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.display-previous {
+  width: 100%;
+  min-height: 1.35rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.display-previous::-webkit-scrollbar {
+  display: none;
+}
+
+.display-current {
+  width: 100%;
+  font-size: 2.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  transition: color var(--transition-fast), font-size var(--transition-fast);
+}
+
+.display-current::-webkit-scrollbar {
+  height: 4px;
+}
+
+.display-current::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+/* Dynamic scaling classes applied by JavaScript for long values and errors */
+.display-current.is-compact {
+  font-size: 2rem;
+}
+
+.display-current.is-small {
+  font-size: 1.55rem;
+}
+
+.display-current.is-tiny {
+  font-size: 1.25rem;
+}
+
+.display-current.is-error {
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--error-text);
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Keypad Grid
+   ========================================================================== */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.span-two {
+  grid-column: span 2;
+}
+
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 1.28rem;
+  font-weight: 500;
+  height: 60px;
+  border-radius: var(--radius-btn);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Number & decimal buttons */
+.btn-number {
+  color: var(--text-primary);
+  background: linear-gradient(180deg, var(--num-top) 0%, var(--num-bottom) 100%);
+  border-color: var(--num-border);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.btn-number:hover {
+  background: linear-gradient(180deg, var(--num-hover) 0%, #20293d 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Arithmetic operator buttons */
+.btn-operator {
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: var(--op-text);
+  background: linear-gradient(180deg, var(--op-top) 0%, var(--op-bottom) 100%);
+  border-color: var(--op-border);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(125, 211, 252, 0.12);
+}
+
+.btn-operator:hover {
+  background: linear-gradient(180deg, var(--op-hover) 0%, #1f3154 100%);
+  border-color: rgba(125, 211, 252, 0.34);
+}
+
+.btn-operator.is-active {
+  color: var(--op-active-text);
+  background: var(--op-active-bg);
+  border-color: rgba(186, 230, 253, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.28),
+    0 6px 16px -4px rgba(14, 165, 233, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Clear All (AC) button */
+.btn-clear {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--clear-text);
+  background: linear-gradient(180deg, var(--clear-top) 0%, var(--clear-bottom) 100%);
+  border-color: var(--clear-border);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(253, 164, 175, 0.12);
+}
+
+.btn-clear:hover {
+  background: linear-gradient(180deg, var(--clear-hover) 0%, #341b25 100%);
+  border-color: rgba(253, 164, 175, 0.34);
+}
+
+/* Delete / Backspace button */
+.btn-delete {
+  font-size: 1.2rem;
+  color: var(--delete-text);
+  background: linear-gradient(180deg, var(--delete-top) 0%, var(--delete-bottom) 100%);
+  border-color: var(--delete-border);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(252, 211, 77, 0.12);
+}
+
+.btn-delete:hover {
+  background: linear-gradient(180deg, var(--delete-hover) 0%, #33271a 100%);
+  border-color: rgba(252, 211, 77, 0.34);
+}
+
+/* Equals (=) button */
+.btn-equals {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--equals-top) 0%, var(--equals-bottom) 100%);
+  border-color: rgba(186, 230, 253, 0.36);
+  box-shadow:
+    0 8px 20px -6px var(--equals-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-equals:hover {
+  background: linear-gradient(180deg, var(--equals-hover-top) 0%, var(--equals-hover-bottom) 100%);
+  box-shadow:
+    0 10px 24px -6px rgba(56, 189, 248, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* Pressed state for both mouse click and keyboard trigger */
+.btn:active,
+.btn.is-pressed {
+  transform: translateY(1px) scale(0.975);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.36),
+    inset 0 2px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Footer Hints
+   ========================================================================== */
+
+.calculator-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+}
+
+.hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hint kbd {
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 440px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .calculator {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .display {
+    min-height: 98px;
+    padding: 15px 16px 13px;
+    margin-bottom: 15px;
+  }
+
+  .display-current {
+    font-size: 2.2rem;
+  }
+
+  .display-current.is-compact {
+    font-size: 1.78rem;
+  }
+
+  .display-current.is-small {
+    font-size: 1.4rem;
+  }
+
+  .keypad {
+    gap: 9px;
+  }
+
+  .btn {
+    height: 54px;
+    font-size: 1.2rem;
+    border-radius: 13px;
+  }
+
+  .calculator-footer {
+    gap: 6px 10px;
+  }
+}
+
+@media (max-width: 340px) {
+  .calculator {
+    padding: 14px;
+  }
+
+  .display-current {
+    font-size: 1.9rem;
+  }
+
+  .btn {
+    height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .calculator-footer {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: 416px;
+  }
+
+  .calculator {
+    padding: 26px;
+  }
+
+  .btn {
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .display-current {
+    transition: none;
+  }
+}
